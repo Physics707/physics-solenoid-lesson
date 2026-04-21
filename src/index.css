@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@theme {
+  --color-neon-cyan: #00f5ff;
+  --color-neon-magenta: #ff00ff;
+  --color-neon-green: #39ff14;
+  --color-neon-yellow: #ffff00;
+  --color-neon-orange: #ff6600;
+  --color-neon-blue: #4d4dff;
+  --color-dark-bg: #0a0a1a;
+  --color-dark-card: #111128;
+  --color-dark-sidebar: #0d0d24;
+  --color-dark-border: #1a1a3e;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #1a1a3e #0a0a1a;
+}
+
+body {
+  background: #0a0a1a;
+  color: #e0e0ff;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+@keyframes neonPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+@keyframes floatUp {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes glowBorder {
+  0%, 100% { border-color: #00f5ff; box-shadow: 0 0 5px #00f5ff40; }
+  50% { border-color: #ff00ff; box-shadow: 0 0 15px #ff00ff40; }
+}
+
+@keyframes fieldLineFlow {
+  0% { stroke-dashoffset: 20; }
+  100% { stroke-dashoffset: 0; }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.neon-text {
+  text-shadow: 0 0 7px #00f5ff, 0 0 10px #00f5ff, 0 0 21px #00f5ff;
+}
+
+.neon-text-magenta {
+  text-shadow: 0 0 7px #ff00ff, 0 0 10px #ff00ff, 0 0 21px #ff00ff;
+}
+
+.neon-box {
+  box-shadow: 0 0 5px #00f5ff40, inset 0 0 5px #00f5ff10;
+  border: 1px solid #00f5ff30;
+}
+
+.neon-box-magenta {
+  box-shadow: 0 0 5px #ff00ff40, inset 0 0 5px #ff00ff10;
+  border: 1px solid #ff00ff30;
+}
+
+.glow-border-animated {
+  animation: glowBorder 3s ease-in-out infinite;
+}
+
+.float-animation {
+  animation: floatUp 3s ease-in-out infinite;
+}
+
+.field-line-animated {
+  stroke-dasharray: 10 10;
+  animation: fieldLineFlow 1s linear infinite;
+}
